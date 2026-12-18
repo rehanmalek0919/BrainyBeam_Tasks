@@ -1,0 +1,3 @@
+UPDATE users
+SET role = 'admin'
+WHERE email = 'kiaraadani0919@gmail.com';

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Student Registration</title>
+ </head>
+ <body>
+ <h1>Student Registration Form</h1>
+ <form action="#" method="post">
+ <p>
+ <label for="name">Full Name:</label> <input type="text" id="name" name="name" required></p>
+ <p>
+ <label for="email">Email:</label> <input type="email" id="email" name="email" required></p>
+ <p>
+ <label for="phone">Phone:</label> <input type="tel" id="phone" name="phone" pattern="[0-9]{10}"
+ placeholder="10 digits"></p>
+ <p>
+ <label for="dob">Date of Birth:</label> <input type="date" id="dob" name="dob"></p>
+ <fieldset><legend>Gender</legend>
+ <input type="radio" id="m" name="gender" value="male">
+ <label for="m">Male</label>
+ <input type="radio" id="f" name="gender" value="female">
+ <label for="f">Female</label>
+ <input type="radio" id="o" name="gender" value="other">
+ <label for="o">Other</label>
+ </fieldset>
+ <p>
+ <label for="course">Course:</label>
+ <select id="course" name="course"><option
+ value="">--Select--</option><option>MScIT</option><option>BScIT</option><option>MCA</option></select></p>
+ <p>
+ <label for="addr">Address:</label><br>
+ <textarea id="addr" name="address" rows="3" cols="30"></textarea></p>
+ <fieldset><legend>Hobbies</legend>
+ <input type="checkbox" id="h1" name="hobby" value="coding">
+ <label for="h1">Coding</label>
+ <input type="checkbox" id="h2" name="hobby" value="music">
+ <label for="h2">Music</label>
+ <input type="checkbox" id="h3" name="hobby" value="sports">
+ <label for="h3">Sports</label>
+ </fieldset>
+ <p>
+ <label for="pw">Password:</label> <input type="password" id="pw" name="password" minlength="6" required></p>
+ <button type="submit">Submit</button> <button type="reset">Reset</button>
+</form>
+</body>
+</html>
