@@ -1,0 +1,22 @@
+[
+    {
+        "id": 1,
+        "title": "Welcome to KreolCulture",
+        "slug": "welcome-to-kreolculture",
+        "summary": "Discover stories, culture and community.",
+        "content": "Welcome to KreolCulture. This is a sample story.",
+        "author": "KreolCulture",
+        "status": "published",
+        "created_at": "2026-12-14 06:48:50"
+    },
+    {
+        "id": 2,
+        "title": "Culture connects us",
+        "slug": "culture-connects-us",
+        "summary": "A short sample story about culture and community.",
+        "content": "Culture brings people together through shared experiences, memories and traditions.",
+        "author": "KreolCulture",
+        "status": "published",
+        "created_at": "2026-12-14 06:48:50"
+    }
+]
