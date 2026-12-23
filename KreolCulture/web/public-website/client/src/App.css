@@ -1,12 +1,8 @@
-
 #root {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
-
-/* HEADER */
-
 .header {
     width: 100%;
     min-height: 76px;
@@ -17,33 +13,26 @@
     justify-content: space-between;
     box-shadow: 0 3px 15px rgba(0,0,0,0.08);
 }
-
 .header h2 {
     color: #e9c879;
     font-size: 25px;
     font-weight: 800;
     letter-spacing: -1px;
 }
-
 .header nav {
     display: flex;
     align-items: center;
     gap: 32px;
 }
-
 .header nav a {
     color: #ffffff;
     font-size: 14px;
     font-weight: 500;
     transition: 0.3s;
 }
-
 .header nav a:hover {
     color: #e9c879;
 }
-
-/* LOGIN PAGE */
-
 .login-container {
     width: 100%;
     max-width: 460px;
@@ -54,7 +43,6 @@
     border-radius: 18px;
     box-shadow: 0 15px 45px rgba(28, 55, 43, 0.09);
 }
-
 .login-container h2 {
     color: #173c31;
     font-size: 27px;
@@ -62,20 +50,17 @@
     margin-bottom: 10px;
     text-align: center;
 }
-
 .login-container > p {
     text-align: center;
     color: #777;
     font-size: 14px;
     margin-bottom: 28px;
 }
-
 .login-container form {
     display: flex;
     flex-direction: column;
     gap: 17px;
 }
-
 .login-container input {
     width: 100%;
     padding: 15px 16px;
@@ -87,13 +72,11 @@
     font-size: 14px;
     transition: 0.3s;
 }
-
 .login-container input:focus {
     border-color: #b18a3d;
     background: #ffffff;
     box-shadow: 0 0 0 3px rgba(177,138,61,0.12);
 }
-
 .login-container button {
     width: 100%;
     padding: 15px;
@@ -106,20 +89,15 @@
     cursor: pointer;
     transition: 0.3s;
 }
-
 .login-container button:hover {
     background: #b18a3d;
     transform: translateY(-2px);
 }
-
 .login-container button:disabled {
     opacity: 0.6;
     cursor: not-allowed;
     transform: none;
 }
-
-/* FOOTER */
-
 footer {
     margin-top: auto;
     width: 100%;
@@ -130,30 +108,23 @@ footer {
     line-height: 1.8;
     font-size: 13px;
 }
-
 footer p {
     margin: 0;
 }
-
-/* RESPONSIVE */
-
 @media (max-width: 600px) {
     .header {
         padding: 18px 5%;
         flex-direction: column;
         gap: 16px;
     }
-
     .header nav {
         gap: 20px;
     }
-
     .login-container {
         width: calc(100% - 32px);
         margin: 45px auto;
         padding: 28px 22px;
     }
-
     .login-container h2 {
         font-size: 23px;
     }

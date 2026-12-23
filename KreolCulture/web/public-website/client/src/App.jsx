@@ -1,4 +1,3 @@
-
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import StoryFeed from "./pages/StoryFeed";
@@ -7,16 +6,12 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import UserDashboard from "./pages/UserDashboard";
 import "./App.css";
-
 function App() {
     const path = window.location.pathname;
-
     if (path.startsWith("/dashboard")) {
         return <UserDashboard />;
     }
-
     let page;
-
     if (path === "/login") {
         page = <Login />;
     } else if (path === "/register") {
@@ -26,7 +21,6 @@ function App() {
     } else {
         page = <StoryFeed />;
     }
-
     return (
         <>
             <Header />
@@ -35,5 +29,4 @@ function App() {
         </>
     );
 }
-
 export default App;

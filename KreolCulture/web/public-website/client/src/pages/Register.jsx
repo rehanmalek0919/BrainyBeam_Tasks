@@ -1,7 +1,5 @@
-
 import { useState } from "react";
 import { registerUser } from "../services/api";
-
 function Register() {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
@@ -10,50 +8,39 @@ function Register() {
     const [showPassword, setShowPassword] = useState(false);
     const [message, setMessage] = useState("");
     const [loading, setLoading] = useState(false);
-
     async function handleRegister(e) {
         e.preventDefault();
         setMessage("");
-
         if (password.length < 6) {
             setMessage("Password must be at least 6 characters.");
             return;
         }
-
         if (password !== confirmPassword) {
             setMessage("Passwords do not match.");
             return;
         }
-
         setLoading(true);
-
         try {
             const data = await registerUser({
                 name: name.trim(),
                 email: email.trim(),
                 password
             });
-
             setMessage("Registration successful! You can now login.");
-
             setName("");
             setEmail("");
             setPassword("");
             setConfirmPassword("");
-
         } catch (error) {
             setMessage(error.message);
         } finally {
             setLoading(false);
         }
     }
-
     return (
         <main className="login-container">
             <h2>Create Account</h2>
-
             <p>Join the KreolCulture community today.</p>
-
             <form onSubmit={handleRegister}>
                 <input
                     type="text"
@@ -63,7 +50,6 @@ function Register() {
                     autoComplete="name"
                     required
                 />
-
                 <input
                     type="email"
                     placeholder="Email Address"
@@ -72,7 +58,6 @@ function Register() {
                     autoComplete="email"
                     required
                 />
-
                 <div style={{ position: "relative" }}>
                     <input
                         type={showPassword ? "text" : "password"}
@@ -83,7 +68,6 @@ function Register() {
                         required
                         style={{ paddingRight: "75px" }}
                     />
-
                     <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
@@ -102,7 +86,6 @@ function Register() {
                         {showPassword ? "Hide" : "Show"}
                     </button>
                 </div>
-
                 <input
                     type={showPassword ? "text" : "password"}
                     placeholder="Confirm Password"
@@ -111,12 +94,10 @@ function Register() {
                     autoComplete="new-password"
                     required
                 />
-
                 <button type="submit" disabled={loading}>
                     {loading ? "Creating Account..." : "Register"}
                 </button>
             </form>
-
             {message && (
                 <p role="alert" style={{ marginTop: "18px" }}>
                     {message}
@@ -125,5 +106,4 @@ function Register() {
         </main>
     );
 }
-
 export default Register;

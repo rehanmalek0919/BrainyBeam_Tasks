@@ -24,7 +24,6 @@ export async function getStoryBySlug(slug) {
     }
     return data.story;
 }
-
 export async function registerUser(userData) {
     const response = await fetch(`${API_BASE_URL}/auth/register`, {
         method: "POST",
@@ -33,11 +32,8 @@ export async function registerUser(userData) {
         },
         body: JSON.stringify(userData)
     });
-
     const responseText = await response.text();
-
     let data;
-
     try {
         data = JSON.parse(responseText);
     } catch {
@@ -45,14 +41,11 @@ export async function registerUser(userData) {
             `Server returned an invalid response. HTTP Status: ${response.status}`
         );
     }
-
     if (!response.ok || !data.success) {
         throw new Error(data.message || "Registration failed.");
     }
-
     return data;
 }
-
 export async function loginUser(credentials) {
     const response = await fetch(`${API_BASE_URL}/auth/login`, {
         method: "POST",
@@ -61,30 +54,22 @@ export async function loginUser(credentials) {
         },
         body: JSON.stringify(credentials)
     });
-
     const data = await response.json();
-
     if (!response.ok || !data.success) {
         throw new Error(data.message || "Login failed");
     }
-
     return data;
 }
-
 export async function getCurrentUser() {
     const token = localStorage.getItem("token");
-
     const response = await fetch(`${API_BASE_URL}/auth/me`, {
         headers: {
             Authorization: `Bearer ${token}`
         }
     });
-
     const data = await response.json();
-
     if (!response.ok || !data.success) {
         throw new Error(data.message || "Authentication failed");
     }
-
     return data.user;
 }
