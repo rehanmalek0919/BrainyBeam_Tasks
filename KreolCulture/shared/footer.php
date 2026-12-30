@@ -1,1 +1,0 @@
-</main><footer>© <?= date('Y') ?> KreolCulture · Stories, culture and community</footer></body></html>
