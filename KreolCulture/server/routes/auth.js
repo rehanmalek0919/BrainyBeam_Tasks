@@ -2,6 +2,7 @@ const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
+const config = require("../config/config");
 const router = express.Router();
 router.post("/register", async (req, res) => {
     try {
@@ -80,7 +81,7 @@ router.post("/login", async (req, res) => {
         }
         const token = jwt.sign(
             { id: user._id },
-            process.env.JWT_SECRET,
+            config.jwtSecret,
             { expiresIn: "1d" }
         );
         return res.status(200).json({

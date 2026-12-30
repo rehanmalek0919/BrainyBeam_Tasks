@@ -1,22 +1,36 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
-require("dotenv").config();
-const app = express();
+const morgan = require("morgan");
+const path = require("path");
+const config = require("./config/config");
 const storyRoutes = require("./routes/storyRoutes");
+const authRoutes = require("./routes/auth");
+const uploadRoutes = require("./routes/uploadRoutes");
+const errorMiddleware = require("./middleware/errorMiddleware");
+const notificationRoutes = require("./routes/notificationRoutes");
+const app = express();
+// Common Middleware
 app.use(cors());
 app.use(express.json());
-const authRoutes = require("./routes/auth");
+app.use(morgan("dev"));
+
+// Static Files
+app.use(
+    "/uploads",
+    express.static(path.join(__dirname, "uploads"))
+);
+
+// API Routes
 app.use("/api/auth", authRoutes);
-app.get("/api/health", (req, res) => {
-    res.json({
-        success: true,
-        message: "KreolCulture API is running!"
-    });
-});
 app.use("/api/stories", storyRoutes);
-const PORT = process.env.PORT || 5000;
-mongoose.connect(process.env.MONGO_URI)
+app.use("/api/uploads", uploadRoutes);
+app.use("/api/notifications", notificationRoutes);
+
+// Error Handler
+app.use(errorMiddleware);
+const PORT = config.port;
+mongoose.connect(config.mongoUri)
     .then(() => {
         console.log("MongoDB connected successfully!");
 

@@ -1,5 +1,6 @@
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
+const config = require("../config/config");
 async function authMiddleware(req, res, next) {
     try {
         const authHeader = req.headers.authorization;
@@ -12,7 +13,7 @@ async function authMiddleware(req, res, next) {
         const token = authHeader.split(" ")[1];
         const decoded = jwt.verify(
             token,
-            process.env.JWT_SECRET
+            config.jwtSecret
         );
         const user = await User.findById(decoded.id).select("-password");
         if (!user) {
