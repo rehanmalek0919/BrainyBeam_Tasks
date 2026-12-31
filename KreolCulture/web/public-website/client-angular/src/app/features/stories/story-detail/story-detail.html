@@ -1,0 +1,64 @@
+<section class="story-detail-page">
+
+  <div class="story-detail-container">
+
+    <a routerLink="/stories" class="back-link">
+      ← Back to Stories
+    </a>
+
+    <!-- Loading -->
+    <div class="detail-message" *ngIf="loading">
+      <div class="detail-icon">📖</div>
+      <h2>Loading Story...</h2>
+      <p>Please wait while we fetch the story.</p>
+    </div>
+
+    <!-- Error -->
+    <div class="detail-message error-message"
+         *ngIf="!loading && errorMessage">
+
+      <div class="detail-icon">⚠️</div>
+      <h2>Story Not Available</h2>
+      <p>{{ errorMessage }}</p>
+
+      <a routerLink="/stories" class="back-button">
+        Explore Other Stories
+      </a>
+
+    </div>
+
+    <!-- Story Content -->
+    <article class="story-article"
+             *ngIf="!loading && story">
+
+      <span class="story-category">CULTURAL STORY</span>
+
+      <h1>{{ story.title }}</h1>
+
+      <div class="story-information">
+        <span>By {{ story.author || 'KreolCulture' }}</span>
+        <span>{{ story.created_at | date:'longDate' }}</span>
+      </div>
+
+      <div class="story-divider"></div>
+
+      <p class="story-summary"
+         *ngIf="story.summary">
+        {{ story.summary }}
+      </p>
+
+      <div class="story-content">
+        {{ story.content }}
+      </div>
+
+      <div class="story-footer">
+        <a routerLink="/stories" class="back-button">
+          ← Explore More Stories
+        </a>
+      </div>
+
+    </article>
+
+  </div>
+
+</section>

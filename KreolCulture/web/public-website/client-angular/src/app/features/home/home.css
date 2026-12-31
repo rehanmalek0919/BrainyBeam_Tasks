@@ -1,0 +1,147 @@
+.hero-section {
+  background: linear-gradient(135deg, #f5f8f1, #fff5e9);
+  padding: 85px 24px;
+}
+
+.hero-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.hero-label,
+.section-label {
+  color: #168060;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.hero-content h1 {
+  color: #193d34;
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.15;
+  margin: 22px 0;
+}
+
+.hero-content h1 span {
+  display: block;
+  color: #d28a42;
+}
+
+.hero-content p {
+  max-width: 540px;
+  color: #68766f;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-block;
+  padding: 14px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.primary-button {
+  color: white;
+  background: #176b55;
+}
+
+.primary-button:hover {
+  background: #10523f;
+}
+
+.secondary-button {
+  color: #176b55;
+  border: 1px solid #176b55;
+}
+
+.secondary-button:hover {
+  background: #e9f2ed;
+}
+
+.hero-image {
+  min-height: 390px;
+  display: grid;
+  place-items: center;
+  background: #e4ede4;
+  border-radius: 28px;
+  padding: 30px;
+}
+
+.image-placeholder {
+  width: 100%;
+  min-height: 310px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 2px dashed #a8c1ae;
+  border-radius: 20px;
+  color: #193d34;
+}
+
+.image-placeholder span {
+  font-size: 75px;
+}
+
+.image-placeholder h2 {
+  font-size: 25px;
+  margin-bottom: 5px;
+}
+
+.image-placeholder p {
+  color: #68766f;
+}
+
+.intro-section {
+  max-width: 850px;
+  margin: auto;
+  padding: 75px 24px;
+  text-align: center;
+}
+
+.intro-section h2 {
+  color: #193d34;
+  font-size: 34px;
+  margin: 18px 0;
+}
+
+.intro-section p {
+  color: #68766f;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+@media (max-width: 800px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .hero-section {
+    padding: 55px 20px;
+  }
+
+  .hero-image {
+    min-height: 300px;
+  }
+
+  .intro-section h2 {
+    font-size: 27px;
+  }
+}
