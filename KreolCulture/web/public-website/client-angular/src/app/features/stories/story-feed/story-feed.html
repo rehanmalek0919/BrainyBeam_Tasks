@@ -1,0 +1,86 @@
+<section class="stories-page">
+
+  <div class="stories-hero">
+    <span class="section-label">DISCOVER OUR WORLD</span>
+
+    <h1>Explore Cultural Stories</h1>
+
+    <p>
+      Discover traditions, experiences and inspiring stories
+      from different cultures and communities.
+    </p>
+  </div>
+
+  <div class="stories-container">
+
+    <div class="stories-heading">
+      <div>
+        <h2>Latest Stories</h2>
+        <p>Explore stories shared by our community.</p>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="empty-state" *ngIf="loading">
+      <div class="empty-icon">📖</div>
+      <h3>Loading Stories...</h3>
+      <p>Please wait while we discover cultural stories.</p>
+    </div>
+
+    <!-- Error -->
+    <div class="empty-state error-state"
+         *ngIf="!loading && errorMessage">
+
+      <div class="empty-icon">⚠️</div>
+      <h3>Unable to Load Stories</h3>
+      <p>{{ errorMessage }}</p>
+
+    </div>
+
+    <!-- No Stories -->
+    <div class="empty-state"
+         *ngIf="!loading && !errorMessage && stories.length === 0">
+
+      <div class="empty-icon">📚</div>
+      <h3>No Stories Available</h3>
+      <p>Our community stories will appear here soon.</p>
+
+    </div>
+
+    <!-- Story Cards -->
+    <div class="stories-grid"
+         *ngIf="!loading && !errorMessage && stories.length > 0">
+
+      <article class="story-card" *ngFor="let story of stories">
+
+        <div class="story-card-content">
+
+          <span class="story-tag">CULTURE</span>
+
+          <h3>{{ story.title }}</h3>
+
+          <p class="story-summary">
+            {{ story.summary || (story.content | slice:0:160) }}
+          </p>
+
+          <div class="story-card-meta">
+            <span>By {{ story.author || 'KreolCulture' }}</span>
+
+            <span>{{ story.created_at | date:'mediumDate' }}</span>
+          </div>
+
+          <a
+            [routerLink]="['/stories', story.slug]"
+            class="read-link">
+            Read Story →
+          </a>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>

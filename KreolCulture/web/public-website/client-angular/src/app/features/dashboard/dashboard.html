@@ -1,0 +1,116 @@
+﻿<div class="dashboard">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">K</div>
+      <h2>KreolCulture</h2>
+    </div>
+    <div class="sidebar-menu">
+      <p class="menu-label">MAIN MENU</p>
+      <a routerLink="/dashboard" class="menu-item active">
+        <span>â–¦</span> Dashboard
+      </a>
+      <a routerLink="/stories" class="menu-item">
+        <span>ðŸ“–</span> Explore Stories
+      </a>
+      <a routerLink="/" class="menu-item">
+        <span>âŒ‚</span> Home
+      </a>
+    </div>
+    <div class="sidebar-bottom">
+      <button class="logout-button" (click)="logout()">
+        <span>â†ª</span> Logout
+      </button>
+    </div>
+  </aside>
+  <main class="dashboard-main">
+    <header class="dashboard-header">
+      <div>
+        <h1>Dashboard</h1>
+        <p>Welcome to your KreolCulture community space.</p>
+      </div>
+      <div class="profile-info">
+        <div class="profile-avatar">
+          {{ user.name.charAt(0).toUpperCase() || 'U' }}
+        </div>
+        <div>
+          <strong>{{ user.name }}</strong>
+          <span>{{ user.role || 'Community Member' }}</span>
+        </div>
+      </div>
+    </header>
+    <section class="welcome-section">
+      <div>
+        <span class="welcome-label">YOUR COMMUNITY SPACE</span>
+        <h2>Welcome back, {{ user.name }}!</h2>
+        <p>
+          Discover cultures, explore inspiring stories and stay
+          connected with the KreolCulture community.
+        </p>
+        <a routerLink="/stories" class="explore-button">
+          Explore Stories â†’
+        </a>
+      </div>
+      <div class="welcome-icon">ðŸŒ</div>
+    </section>
+    <section class="stats-section">
+      <article class="stat-card">
+        <div class="stat-icon">ðŸ“š</div>
+        <div>
+          <p>Published Stories</p>
+          <h3>{{ loading ? '...' : totalStories }}</h3>
+        </div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-icon">ðŸ‘¤</div>
+        <div>
+          <p>Account Status</p>
+          <h3>Active</h3>
+        </div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-icon">ðŸŒ</div>
+        <div>
+          <p>Community</p>
+          <h3>Connected</h3>
+        </div>
+      </article>
+    </section>
+    <section class="account-section">
+      <div class="section-heading">
+        <div>
+          <h2>Account Information</h2>
+          <p>Your registered account details.</p>
+        </div>
+      </div>
+      <div class="account-card">
+        <div class="account-row">
+          <span>Full Name</span>
+          <strong>{{ user.name }}</strong>
+        </div>
+        <div class="account-row">
+          <span>Email Address</span>
+          <strong>{{ user.email }}</strong>
+        </div>
+        <div class="account-row">
+          <span>Account Role</span>
+          <strong>{{ user.role || 'User' }}</strong>
+        </div>
+      </div>
+    </section>
+    <section class="quick-section">
+      <h2>Quick Actions</h2>
+      <div class="quick-grid">
+        <a routerLink="/stories" class="quick-card">
+          <span>ðŸ“–</span>
+          <h3>Explore Stories</h3>
+          <p>Read inspiring cultural stories.</p>
+        </a>
+        <a routerLink="/" class="quick-card">
+          <span>ðŸ </span>
+          <h3>Visit Website</h3>
+          <p>Return to the main website.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+</div>

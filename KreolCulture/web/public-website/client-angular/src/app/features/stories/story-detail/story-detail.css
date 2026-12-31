@@ -1,0 +1,147 @@
+.story-detail-page {
+  min-height: 75vh;
+  padding: 55px 20px 80px;
+  background: #f8fafc;
+}
+
+.story-detail-container {
+  width: min(850px, 100%);
+  margin: auto;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 30px;
+  color: #176b62;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: #0f4c46;
+}
+
+.story-article {
+  padding: 45px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+}
+
+.story-category {
+  display: inline-block;
+  padding: 7px 13px;
+  margin-bottom: 20px;
+  color: #176b62;
+  background: #e6f5f1;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.story-article h1 {
+  margin-bottom: 22px;
+  color: #17324d;
+  font-size: clamp(30px, 5vw, 42px);
+  line-height: 1.3;
+}
+
+.story-information {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.story-divider {
+  height: 1px;
+  margin: 28px 0;
+  background: #e2e8f0;
+}
+
+.story-summary {
+  margin-bottom: 25px;
+  color: #334155;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.8;
+}
+
+.story-content {
+  color: #475569;
+  font-size: 16px;
+  line-height: 2;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.story-footer {
+  padding-top: 30px;
+  margin-top: 35px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.back-button {
+  display: inline-block;
+  padding: 12px 22px;
+  color: #ffffff;
+  background: #176b62;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.back-button:hover {
+  background: #0f4c46;
+}
+
+.detail-message {
+  padding: 60px 20px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.detail-icon {
+  margin-bottom: 15px;
+  font-size: 42px;
+}
+
+.detail-message h2 {
+  margin-bottom: 10px;
+  color: #17324d;
+}
+
+.detail-message p {
+  margin-bottom: 20px;
+  color: #64748b;
+}
+
+.error-message h2 {
+  color: #b42318;
+}
+
+@media (max-width: 600px) {
+  .story-detail-page {
+    padding: 35px 15px 55px;
+  }
+
+  .story-article {
+    padding: 25px 20px;
+  }
+
+  .story-article h1 {
+    font-size: 29px;
+  }
+
+  .story-content {
+    font-size: 15px;
+  }
+}

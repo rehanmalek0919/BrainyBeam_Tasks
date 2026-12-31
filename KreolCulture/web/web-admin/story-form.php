@@ -1,1 +1,0 @@
-<?php require_once __DIR__ . '/../../web-admin/story-form.php';
